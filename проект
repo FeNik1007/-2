@@ -1,0 +1,52 @@
+int main()
+{
+    int n,n1=0,n2=0,n3=0;
+    cin >> n;
+    int maxN = n + 60;
+    int dp[200];
+    for (int i = 0;i <= maxN;i++) {
+        dp[i] = 100000000;
+    }
+    dp[0] = 0;
+    for (int i = 1;i <= maxN;i++) {
+        if (i >= 1) {
+            if (dp[i - 1] + 15 < dp[i]) {
+                dp[i] = dp[i - 1] + 15;
+            }
+        }
+        if (i >= 10) {
+            if (dp[i - 10] + 125 < dp[i]) {
+                dp[i] = dp[i - 10] + 125;
+            }
+        }
+        if (i >= 60) {
+            if (dp[i - 60] + 440 < dp[i]) {
+                dp[i] = dp[i - 60] + 440;
+            }
+        }
+    }
+    int minCost = 1000000000000;
+    int bestTrips = n;
+    for (int i = n;i <= maxN;i++) {
+        if (dp[i] <= minCost) {
+            minCost = dp[i];
+            bestTrips = i;
+        }
+    }
+    int remain = bestTrips;
+    while (remain > 0) {
+        if (remain >= 60 && dp[remain] == dp[remain - 60] +440){
+            n3++;
+            remain -= 60;
+        }
+        else if (remain >= 10 && dp[remain] == dp[remain - 10] + 125) {
+            n2++;
+            remain -= 10;
+        }
+        else{
+            n1++;
+            remain -= 1;
+        }
+    }
+    cout << n1 << " " << n2 << " " << n3 << endl;
+}
